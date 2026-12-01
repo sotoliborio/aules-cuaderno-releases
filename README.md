@@ -1,58 +1,98 @@
 # Cuaderno AULES
 
-La versión actual es **0.3.8**. Cuaderno AULES es una aplicación de escritorio para Mac y Windows. Se instala como cualquier otro programa, se abre desde su icono y se actualiza con un botón.
+La versión actual es **0.4.0**. Cuaderno AULES reúne tus cursos de AULES, las notas por RA y CE, las rúbricas y la programación de aula.
 
-## Descargar
+Hay dos formas de instalarlo:
 
-- **[DESCARGAR PARA MAC](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.3.8/Cuaderno-AULES-0.3.8-Mac.dmg)**: Mac con chip de Apple (M1 o posterior).
-- **[DESCARGAR PARA WINDOWS](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.3.8/Cuaderno-AULES-0.3.8-Windows.exe)**: Windows 10 y 11 de 64 bits.
+| Equipo | Cómo se instala |
+| --- | --- |
+| Mac con chip de Apple (M1 o posterior) | App de escritorio o Docker |
+| Windows 10 y 11 | Docker |
+| Linux | Docker |
 
-[Versión y cambios](https://github.com/sotoliborio/aules-cuaderno-releases/releases/tag/v0.3.8)
+## Mac: app de escritorio
 
-## Instalar
-
-**Mac**
-
-1. Abre el archivo `.dmg` y arrastra **Cuaderno AULES** a la carpeta Aplicaciones.
+1. **[Descarga la app para Mac](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.0/Cuaderno-AULES-0.4.0-Mac.dmg)**, abre el `.dmg` y arrastra **Cuaderno AULES** a Aplicaciones.
 2. Antes de abrirla por primera vez, abre la app Terminal, pega esta línea y pulsa Intro:
 
    ```
    xattr -dr com.apple.quarantine "/Applications/Cuaderno AULES.app"
    ```
 
-   La app no está firmada con una cuenta de desarrollador de Apple. Sin este paso, macOS puede bloquearla o decir que está dañada, y en las versiones recientes no siempre aparece el botón **Abrir igualmente** en Ajustes del Sistema → Privacidad y seguridad. El comando solo quita la marca que pone el navegador a los archivos descargados. Hazlo únicamente con el `.dmg` descargado de esta página. Solo hace falta una vez: las actualizaciones desde la app no lo necesitan.
+   La app no está firmada con una cuenta de desarrollador de Apple. Sin este paso, macOS puede bloquearla o decir que está dañada. El comando solo quita la marca que pone el navegador a los archivos descargados. Hazlo únicamente con el `.dmg` de esta página. Solo hace falta una vez.
+3. Para actualizar: **Ajustes → General → Buscar actualizaciones**. Antes de instalar se guarda una copia de tu cuaderno.
 
-**Windows**
+## Windows, Linux (y Mac si lo prefieres): Docker
 
-1. Ejecuta el instalador. Se instala para tu usuario, sin permisos de administrador.
-2. Si Windows SmartScreen avisa, pulsa **Más información** → **Ejecutar de todas formas**. Solo hay que hacerlo una vez.
+El cuaderno funciona dentro de Docker y se usa desde el navegador en `http://localhost:3000`. Solo se puede abrir desde tu propio equipo: nadie de la red puede entrar.
+
+**1. Instala Docker** (una sola vez)
+
+- Windows y Mac: instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) y ábrelo. En Windows te pedirá activar WSL 2 y reiniciar; acepta. Si al abrir Docker Desktop dice que falta la virtualización, hay que activarla en la BIOS del equipo (en un equipo del centro, pídeselo a quien lo administra).
+- Linux: instala Docker Engine con el plugin `docker compose` siguiendo la [guía oficial](https://docs.docker.com/engine/install/).
+
+**2. Instala el cuaderno**
+
+1. Crea una carpeta, por ejemplo `Cuaderno AULES` en Documentos.
+2. Guarda dentro el archivo **[docker-compose.yml](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.0/docker-compose.yml)** (clic derecho → Guardar enlace como).
+3. Abre una terminal en esa carpeta (en Windows, en el Explorador: clic derecho dentro de la carpeta → **Abrir en Terminal**) y ejecuta:
+
+   ```
+   docker compose up -d
+   ```
+
+4. Abre **http://localhost:3000** en el navegador.
+
+El cuaderno arranca solo cada vez que abres Docker Desktop. Si un día no carga, abre Docker Desktop y espera a que diga que está en marcha.
+
+**Actualizar.** Cuando haya versión nueva lo verás en **Ajustes → General**. En la misma carpeta ejecuta:
+
+```
+docker compose pull
+docker compose up -d
+```
+
+Tus datos están en un volumen de Docker (`cuaderno-aules_cuaderno-aules-datos`) y no se tocan al actualizar.
+
+**Pasar tus datos desde la app de escritorio.** Si usabas la app de escritorio, puedes llevarte el cuaderno a Docker sin abrir la app. En la carpeta del `docker-compose.yml`:
+
+- Windows (PowerShell):
+
+  ```
+  docker compose stop
+  docker compose run --rm -v "$env:APPDATA\es.aules.cuaderno.escritorio\.data:/import:ro" cuaderno python outputs/aules-evaluacion/desktop_to_docker.py
+  docker compose up -d
+  ```
+
+- Mac:
+
+  ```
+  docker compose stop
+  docker compose run --rm -v "$HOME/Library/Application Support/es.aules.cuaderno.escritorio/.data:/import:ro" cuaderno python outputs/aules-evaluacion/desktop_to_docker.py
+  docker compose up -d
+  ```
+
+Se copian cursos, notas, rúbricas, programaciones e historial, y se comprueba que la copia coincide con el original. La carpeta de la app no se modifica. Si ya había un cuaderno en Docker, se guarda aparte, no se borra. Después vuelve a conectar AULES en **Ajustes → AULES**.
 
 ## Primeros pasos
 
-1. Abre Cuaderno AULES desde su icono.
-2. En **Ajustes → AULES**, conecta tu cuenta e importa tus cursos con su programación.
-3. Para corregir con IA, en **Ajustes → Inteligencia artificial** pulsa **Descargar Codex** o **Descargar Claude** (unos 160 o 175 MB, una sola vez) y conecta **tu propia cuenta**. Se aplica la cuota de tu cuenta.
+1. En **Ajustes → AULES**, conecta tu cuenta e importa tus cursos con su programación.
+2. **La IA es opcional.** El cuaderno funciona entero sin ella. Si quieres usarla (preparar rúbricas, sugerir CE y la programación de aula), ve a **Ajustes → Inteligencia artificial**, pulsa **Descargar Codex** o **Descargar Claude** (unos 160 o 175 MB, una sola vez) y conecta **tu propia cuenta**. Se aplica la cuota de tu cuenta.
    - Codex necesita activar «Inicio de sesión con código de dispositivo» en [Seguridad de ChatGPT](https://chatgpt.com/#settings/Security).
-
-## Actualizar
-
-En **Ajustes → General**, pulsa **Buscar actualizaciones** y después **Instalar y reiniciar**. Antes de instalar se comprueba que no haya correcciones en curso y se guarda una copia de tu cuaderno. La actualización está firmada y se comprueba antes de instalarla; tus cursos y notas no se tocan.
 
 ## Tus datos
 
-- La app empieza vacía. No incluye alumnado, cursos, entregas, contraseñas ni sesiones de nadie.
-- Todo se guarda en tu equipo, en la carpeta privada de la aplicación:
-  - Mac: `~/Library/Application Support/es.aules.cuaderno.escritorio`
-  - Windows: `%APPDATA%\es.aules.cuaderno.escritorio`
-- Haz copias de esa carpeta de vez en cuando.
+- El cuaderno empieza vacío. No incluye alumnado, cursos, entregas, contraseñas ni sesiones de nadie.
+- Todo se guarda en tu equipo: en la app de Mac, en `~/Library/Application Support/es.aules.cuaderno.escritorio`; en Docker, en su volumen.
 - Tu contraseña de AULES no se guarda en ningún archivo. Las credenciales y los tokens no se envían a la IA.
-- Las funciones de IA envían al proveedor elegido (OpenAI o Anthropic) las evidencias necesarias para corregir. Las propuestas son borradores que revisas tú. Solo el parcial por RA se publica en el libro de calificaciones de AULES, y siempre a petición tuya.
-- La vista de documentos Writer usa LibreOffice si lo tienes instalado. Sin él, el cuaderno lee el texto del documento igualmente.
+- Las funciones de IA envían al proveedor elegido (OpenAI o Anthropic) el enunciado de la tarea y tus indicaciones, nunca las entregas del alumnado. Las propuestas son borradores que revisas tú.
+- En AULES, el cuaderno solo configura rúbricas y el parcial por RA, siempre a petición tuya. Las notas de las tareas las pones tú en AULES y el cuaderno las lee al actualizar.
 
 ## Si algo falla
 
-- Si la app no abre, ciérrala y vuelve a abrirla; solo puede haber una copia abierta.
+- App de Mac: ciérrala y vuelve a abrirla; solo puede haber una copia abierta.
+- Docker: comprueba que Docker Desktop está abierto y ejecuta `docker compose ps` en la carpeta del cuaderno. `docker compose logs` muestra los mensajes del cuaderno.
 - Conserva el mensaje que aparezca y compártelo sin contraseñas ni datos del alumnado.
 - `SHA256SUMS.txt` permite comprobar las descargas.
 
-El desarrollo se mantiene en un repositorio privado. Este repositorio solo publica los instaladores.
+El desarrollo se mantiene en un repositorio privado. Este repositorio solo publica las descargas.
