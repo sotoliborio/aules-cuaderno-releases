@@ -76,25 +76,15 @@ docker compose up -d
 
 Tus datos están en un volumen de Docker (`cuaderno-aules_cuaderno-aules-datos`) y no se tocan al actualizar.
 
-### Pasar tus datos desde la app de escritorio
+### Pasar tus datos desde la app de Mac
 
-Si usabas la app de escritorio, puedes llevarte el cuaderno a Docker sin abrir la app. En la carpeta del `docker-compose.yml`:
+Si usabas la app de Mac y quieres pasarte a Docker, puedes llevarte el cuaderno sin abrir la app. En la carpeta del `docker-compose.yml`:
 
-- Windows (PowerShell):
-
-  ```
-  docker compose stop
-  docker compose run --rm -v "$env:APPDATA\es.aules.cuaderno.escritorio\.data:/import:ro" cuaderno python outputs/aules-evaluacion/desktop_to_docker.py
-  docker compose up -d
-  ```
-
-- Mac:
-
-  ```
-  docker compose stop
-  docker compose run --rm -v "$HOME/Library/Application Support/es.aules.cuaderno.escritorio/.data:/import:ro" cuaderno python outputs/aules-evaluacion/desktop_to_docker.py
-  docker compose up -d
-  ```
+```
+docker compose stop
+docker compose run --rm -v "$HOME/Library/Application Support/es.aules.cuaderno.escritorio/.data:/import:ro" cuaderno python outputs/aules-evaluacion/desktop_to_docker.py
+docker compose up -d
+```
 
 Se copian cursos, notas, rúbricas, programación de aula e historial, y se comprueba que la copia coincide con el original. La carpeta de la app no se modifica. Si ya había un cuaderno en Docker, se guarda aparte, no se borra. Después vuelve a conectar AULES en **Ajustes > AULES**.
 
