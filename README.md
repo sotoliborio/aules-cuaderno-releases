@@ -1,8 +1,6 @@
 # Cuaderno AULES
 
-La versión actual es **0.4.3**. Cuaderno AULES reúne tus cursos de AULES, las notas por RA y CE, las rúbricas y la programación de aula.
-
-La versión 0.4.3 está disponible como descarga y desde el actualizador de la app de Mac.
+La versión actual es **0.4.4**. Cuaderno AULES reúne tus cursos de AULES, las notas por RA y CE, las rúbricas y la programación de aula.
 
 Hay dos formas de instalarlo:
 
@@ -14,9 +12,10 @@ Hay dos formas de instalarlo:
 
 ## Mac: app de escritorio
 
-1. **[Descarga la app para Mac](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.3/Cuaderno-AULES-0.4.3-Mac.dmg)**, abre el `.dmg` y arrastra **Cuaderno AULES** a Aplicaciones.
-2. Abre **Cuaderno AULES** desde Aplicaciones. Si macOS no permite abrirlo, comprueba que has descargado el instalador de esta página y no desactives las protecciones del sistema.
-3. El instalador tiene firma local y no está notarizado por Apple. Si ya tienes la app, puedes actualizar desde **Ajustes > General > Buscar actualizaciones**: el paquete de actualización está firmado con la clave Tauri de Cuaderno AULES. Guarda una copia de tu cuaderno antes de instalar.
+1. **[Descarga la app para Mac](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.4/Cuaderno-AULES-0.4.4-Mac.dmg)**, abre el `.dmg` y arrastra **Cuaderno AULES** a Aplicaciones.
+2. Abre **Cuaderno AULES** desde Aplicaciones. El instalador tiene firma local, no está notarizado por Apple y macOS puede mostrar un aviso. Descárgalo solo de esta página y verifica el archivo con `SHA256SUMS.txt` antes de abrirlo.
+3. Si macOS bloquea el primer intento, y solo si has comprobado la descarga, consulta la guía de Apple para [permitir esta app concreta en Privacidad y seguridad](https://support.apple.com/es-es/102445). No desactives la protección de todo el Mac. Si el equipo del centro no permite la excepción, usa Docker.
+4. Si ya tenías el Cuaderno, cierra la app y guarda una copia del registro antes de sustituirla. Puedes instalar esta versión manualmente desde el DMG sin mover tus datos. La 0.4.4 no se ofrece en el actualizador integrado.
 
 ## Windows, Linux (y Mac si lo prefieres): Docker
 
@@ -30,7 +29,7 @@ El cuaderno funciona dentro de Docker y se usa desde el navegador en `http://loc
 **2. Instala el cuaderno**
 
 1. Crea una carpeta, por ejemplo `Cuaderno AULES` en Documentos.
-2. Guarda dentro el archivo **[docker-compose.yml](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.3/docker-compose.yml)** (clic derecho > Guardar enlace como).
+2. Guarda dentro el archivo **[docker-compose.yml](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.4/docker-compose.yml)** (clic derecho > Guardar enlace como).
 3. Abre una terminal en esa carpeta (en Windows, en el Explorador: clic derecho dentro de la carpeta > **Abrir en Terminal**) y ejecuta:
 
    ```
@@ -41,14 +40,20 @@ El cuaderno funciona dentro de Docker y se usa desde el navegador en `http://loc
 
 El cuaderno arranca solo cada vez que abres Docker Desktop. Si un día no carga, abre Docker Desktop y espera a que diga que está en marcha.
 
-**Actualizar.** El Compose de esta versión fija el digest. Descarga el Compose de la versión que quieras instalar y, en la misma carpeta, ejecuta:
+### Actualizar si ya usas Docker
 
-```
-docker compose pull
-docker compose up -d
-```
+1. Abre Docker Desktop (en Linux, asegúrate de que Docker está en marcha).
+2. Usa la **misma carpeta** en la que guardaste `docker-compose.yml`. Sustituye el archivo por el [docker-compose.yml de la versión actual](https://github.com/sotoliborio/aules-cuaderno-releases/releases/latest/download/docker-compose.yml).
+3. Abre la terminal en esa carpeta y ejecuta:
 
-Tus datos están en un volumen de Docker (`cuaderno-aules_cuaderno-aules-datos`) y no se tocan al actualizar.
+   ```
+   docker compose pull
+   docker compose up -d
+   ```
+
+4. Vuelve a abrir **http://localhost:3000**. Puedes comprobar la versión en **Ajustes > General**.
+
+No necesitas reinstalar Docker ni importar cursos de nuevo. El volumen conserva tus datos. No uses `docker compose down -v`: ese comando sí borra el volumen.
 
 **Pasar tus datos desde la app de escritorio.** Si usabas la app de escritorio, puedes llevarte el cuaderno a Docker sin abrir la app. En la carpeta del `docker-compose.yml`:
 
@@ -74,7 +79,7 @@ Se copian cursos, notas, rúbricas, programaciones e historial, y se comprueba q
 
 1. En **Ajustes > AULES**, conecta tu cuenta e importa tus cursos con su programación.
 2. **La IA es opcional.** El cuaderno funciona entero sin ella. Si quieres usarla (preparar rúbricas, sugerir CE y la programación de aula), ve a **Ajustes > Inteligencia artificial**, pulsa **Descargar Codex** o **Descargar Claude** (unos 160 o 175 MB, una sola vez) y conecta **tu propia cuenta**. Se aplica la cuota de tu cuenta.
-   - Codex necesita activar «Inicio de sesión con código de dispositivo» en [Seguridad de ChatGPT](https://chatgpt.com/#settings/Security).
+   - Codex necesita activar "Inicio de sesión con código de dispositivo" en [Seguridad de ChatGPT](https://chatgpt.com/#settings/Security).
 
 ## Tus datos
 
