@@ -1,6 +1,8 @@
 # Cuaderno AULES
 
-La versión actual es **0.4.4**. Cuaderno AULES reúne tus cursos de AULES, las notas por RA y CE, las rúbricas y la programación de aula.
+La versión actual es **0.4.5**. Cuaderno AULES reúne tus cursos de AULES, las notas por RA y CE, las rúbricas y la programación de aula.
+
+En esta versión, el orden por apellido usa el primero, luego el segundo y finalmente el nombre.
 
 Hay dos formas de instalarlo:
 
@@ -12,10 +14,10 @@ Hay dos formas de instalarlo:
 
 ## Mac: app de escritorio
 
-1. **[Descarga la app para Mac](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.4/Cuaderno-AULES-0.4.4-Mac.dmg)**, abre el `.dmg` y arrastra **Cuaderno AULES** a Aplicaciones.
+1. **[Descarga la app para Mac](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.5/Cuaderno-AULES-0.4.5-Mac.dmg)**, abre el `.dmg` y arrastra **Cuaderno AULES** a Aplicaciones.
 2. Abre **Cuaderno AULES** desde Aplicaciones. El instalador tiene firma local, no está notarizado por Apple y macOS puede mostrar un aviso. Descárgalo solo de esta página y verifica el archivo con `SHA256SUMS.txt` antes de abrirlo.
 3. Si macOS bloquea el primer intento, y solo si has comprobado la descarga, consulta la guía de Apple para [permitir esta app concreta en Privacidad y seguridad](https://support.apple.com/es-es/102445). No desactives la protección de todo el Mac. Si el equipo del centro no permite la excepción, usa Docker.
-4. Si ya tenías el Cuaderno, cierra la app y guarda una copia del registro antes de sustituirla. Puedes instalar esta versión manualmente desde el DMG sin mover tus datos. La 0.4.4 no se ofrece en el actualizador integrado.
+4. Si ya tenías el Cuaderno, cierra la app y guarda una copia del registro antes de sustituirla. Puedes instalar esta versión manualmente desde el DMG sin mover tus datos. La 0.4.5 no se ofrece en el actualizador integrado.
 
 ## Windows, Linux (y Mac si lo prefieres): Docker
 
@@ -29,7 +31,7 @@ El cuaderno funciona dentro de Docker y se usa desde el navegador en `http://loc
 **2. Instala el cuaderno**
 
 1. Crea una carpeta, por ejemplo `Cuaderno AULES` en Documentos.
-2. Guarda dentro el archivo **[docker-compose.yml](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.4/docker-compose.yml)** (clic derecho > Guardar enlace como).
+2. Guarda dentro el archivo **[docker-compose.yml](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.5/docker-compose.yml)** (clic derecho > Guardar enlace como).
 3. Abre una terminal en esa carpeta (en Windows, en el Explorador: clic derecho dentro de la carpeta > **Abrir en Terminal**) y ejecuta:
 
    ```
