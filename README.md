@@ -1,6 +1,6 @@
 # Cuaderno AULES
 
-La versión actual es **0.4.6**. Cuaderno AULES reúne tus cursos de AULES, las notas por RA y CE, las rúbricas y la programación de aula.
+La versión actual es **0.4.6**. Cuaderno AULES es una aplicación no oficial, de instalación local o autohospedada, para consultar tus cursos de AULES y trabajar con notas por RA y CE, rúbricas y programaciones.
 
 Esta versión mejora la recuperación de parciales borrados o interrumpidos en AULES y detalla los errores de lectura o de comprobación de las notas del borrador. El parcial nuevo permanece oculto hasta que se comprueban las notas.
 
@@ -83,13 +83,19 @@ Se copian cursos, notas, rúbricas, programaciones e historial, y se comprueba q
 2. **La IA es opcional.** El cuaderno funciona entero sin ella. Si quieres usarla (preparar rúbricas, sugerir CE y la programación de aula), ve a **Ajustes > Inteligencia artificial**, pulsa **Descargar Codex** o **Descargar Claude** (unos 160 o 175 MB, una sola vez) y conecta **tu propia cuenta**. Se aplica la cuota de tu cuenta.
    - Codex necesita activar "Inicio de sesión con código de dispositivo" en [Seguridad de ChatGPT](https://chatgpt.com/#settings/Security).
 
-## Tus datos
+## Privacidad y uso autorizado
 
-- El cuaderno empieza vacío. No incluye alumnado, cursos, entregas, contraseñas ni sesiones de nadie.
-- Todo se guarda en tu equipo: en la app de Mac, en `~/Library/Application Support/es.aules.cuaderno.escritorio`; en Docker, en su volumen.
-- Tu contraseña de AULES no se guarda en ningún archivo. Las credenciales y los tokens no se envían a la IA.
-- Las funciones de IA envían al proveedor elegido (OpenAI o Anthropic) el enunciado de la tarea y tus indicaciones, nunca las entregas del alumnado. Las propuestas son borradores que revisas tú.
-- En AULES, el cuaderno solo configura rúbricas y el parcial por RA, siempre a petición tuya. Las notas de las tareas las pones tú en AULES y el cuaderno las lee al actualizar.
+Cuaderno AULES es una aplicación independiente, no oficial de la Generalitat Valenciana. Se instala en el equipo del docente o se ejecuta en su propio contenedor Docker. Este repositorio distribuye el instalador y la imagen: no es un servicio que aloje cuadernos, cursos ni calificaciones de terceros.
+
+**Trabajar desde casa no convierte las notas y demás datos del alumnado en datos de uso personal.** Antes de importar datos reales, comprueba que la Administración educativa o el centro responsable ha autorizado la herramienta, el equipo y las funciones que vas a usar. Si no está autorizado o tienes dudas, usa datos ficticios y consulta al delegado de protección de datos. El permiso para entrar en AULES no sustituye esa autorización.
+
+- **AULES.** La app conecta con AULES desde tu instalación mediante tu cuenta y las sesiones o tokens que correspondan, según los permisos que ya tengas. Puede leer cursos, alumnado, calificaciones y retroalimentación. También puede configurar rúbricas y preparar o publicar un parcial por RA si lo solicitas. Revisa el curso, el contenido y la visibilidad antes de confirmar cualquier escritura. Hay funciones que requieren una sesión web temporal además de la API.
+- **Datos del cuaderno.** La base de datos, los documentos y las copias se conservan en tu instalación. En Mac, se guardan en la carpeta de la aplicación; en Docker, principalmente en el volumen persistente. El contenedor oficial publica el puerto solo en el propio equipo. No expongas el puerto ni compartas el volumen, el perfil, las copias o las exportaciones.
+- **Acceso a AULES.** En el paquete de escritorio, si eliges recordar el acceso, se guardan datos de sesión en el Llavero de macOS; en el contenedor estándar, la sesión de AULES se mantiene en memoria. Cerrar la sesión local no revoca los tokens en AULES. Las copias de versiones anteriores pueden conservar datos de sesión antiguos; trata esas copias como sensibles.
+- **IA opcional.** Con una función de IA activada por ti, el contenido necesario se envía al proveedor que eliges (OpenAI o Anthropic) con tu propia cuenta. Según la función puede incluir el enunciado, tus indicaciones, los criterios y el contenido o imágenes extraídos de adjuntos del enunciado y archivos de referencia que hayas añadido. Si esos textos o archivos contienen nombres, notas u otros datos personales, no presupongas que se eliminan. No los incluyas y no uses la IA con datos reales sin autorización específica. Las funciones de IA no necesitan tus credenciales de AULES.
+- **Soporte, exportaciones y copias.** No publiques ni envíes por GitHub contraseñas, tokens, notas, nombres, entregas, pantallazos, archivos de base de datos ni registros que permitan identificar al alumnado. Para comunicar un fallo, reproduce con datos ficticios o redacta antes la información sensible.
+
+Referencia: [Guía de la AEPD para el ámbito educativo](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf).
 
 ## Si algo falla
 
