@@ -20,7 +20,7 @@ Hay dos formas de instalarlo:
 1. **[Descarga la app para Mac](https://github.com/sotoliborio/aules-cuaderno-releases/releases/download/v0.4.6/Cuaderno-AULES-0.4.6-Mac.dmg)**, abre el `.dmg` y arrastra **Cuaderno AULES** a Aplicaciones.
 2. Abre **Cuaderno AULES** desde Aplicaciones. El instalador tiene firma local, no está notarizado por Apple y macOS puede mostrar un aviso. Descárgalo solo de esta página y verifica el archivo con `SHA256SUMS.txt` antes de abrirlo.
 3. Si macOS bloquea el primer intento, y solo si has comprobado la descarga, consulta la guía de Apple para [permitir esta app concreta en Privacidad y seguridad](https://support.apple.com/es-es/102445). No desactives la protección de todo el Mac. Si el equipo del centro no permite la excepción, usa Docker.
-4. Si ya tenías el Cuaderno, cierra la app y guarda una copia del registro antes de sustituirla. Puedes instalar esta versión manualmente desde el DMG sin mover tus datos. La 0.4.6 no se ofrece en el actualizador integrado.
+4. Si ya tenías el Cuaderno, actualiza desde **Ajustes > General > Buscar actualizaciones**. Antes de instalar se guarda una copia de tu cuaderno.
 
 ## Windows, Linux y Mac (si lo prefieres): Docker
 
