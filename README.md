@@ -1,6 +1,6 @@
 # Cuaderno AULES
 
-La versión actual es **0.4.6**. Cuaderno AULES es una aplicación no oficial, de instalación local o autohospedada, para consultar tus cursos de AULES y trabajar con notas por RA y CE, rúbricas y programaciones.
+La versión actual es **0.4.6**. Cuaderno AULES es una aplicación no oficial, de instalación local o autohospedada, para consultar tus cursos de AULES y trabajar con notas por RA y CE, rúbricas y la programación de aula.
 
 Esta versión mejora la recuperación de parciales borrados o interrumpidos en AULES y detalla los errores de lectura o de comprobación de las notas del borrador. El parcial nuevo permanece oculto hasta que se comprueban las notas.
 
@@ -8,9 +8,12 @@ Hay dos formas de instalarlo:
 
 | Equipo | Cómo se instala |
 | --- | --- |
-| Mac con chip de Apple (M1 o posterior) | App de escritorio o Docker |
-| Windows 10 y 11 | Docker |
-| Linux | Docker |
+| Mac con chip de Apple (M1 o posterior) | [App de escritorio](#mac-app-de-escritorio) o [Docker](#windows-linux-y-mac-si-lo-prefieres-docker) |
+| Mac con procesador Intel | [Docker](#windows-linux-y-mac-si-lo-prefieres-docker) |
+| Windows 10 y 11 | [Docker](#windows-linux-y-mac-si-lo-prefieres-docker) |
+| Linux | [Docker](#windows-linux-y-mac-si-lo-prefieres-docker) |
+
+¿No sabes qué Mac tienes? Menú Apple > Acerca de este Mac. Si pone "Chip Apple M1" (o M2, M3...), es chip de Apple; si pone "Procesador Intel", usa Docker.
 
 ## Mac: app de escritorio
 
@@ -19,13 +22,13 @@ Hay dos formas de instalarlo:
 3. Si macOS bloquea el primer intento, y solo si has comprobado la descarga, consulta la guía de Apple para [permitir esta app concreta en Privacidad y seguridad](https://support.apple.com/es-es/102445). No desactives la protección de todo el Mac. Si el equipo del centro no permite la excepción, usa Docker.
 4. Si ya tenías el Cuaderno, cierra la app y guarda una copia del registro antes de sustituirla. Puedes instalar esta versión manualmente desde el DMG sin mover tus datos. La 0.4.6 no se ofrece en el actualizador integrado.
 
-## Windows, Linux (y Mac si lo prefieres): Docker
+## Windows, Linux y Mac (si lo prefieres): Docker
 
 El cuaderno funciona dentro de Docker y se usa desde el navegador en `http://localhost:3000`. Solo se puede abrir desde tu propio equipo: nadie de la red puede entrar.
 
 **1. Instala Docker** (una sola vez)
 
-- Windows y Mac: instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) y ábrelo. En Windows te pedirá activar WSL 2 y reiniciar; acepta. Si al abrir Docker Desktop dice que falta la virtualización, hay que activarla en la BIOS del equipo (en un equipo del centro, pídeselo a quien lo administra).
+- Windows y Mac: instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) y ábrelo. En Mac, elige la descarga de tu procesador (chip de Apple o Intel). En Windows te pedirá activar WSL 2 y reiniciar; acepta. Si al abrir Docker Desktop dice que falta la virtualización, hay que activarla en la BIOS del equipo (en un equipo del centro, pídeselo a quien lo administra).
 - Linux: instala Docker Engine con el plugin `docker compose` siguiendo la [guía oficial](https://docs.docker.com/engine/install/).
 
 **2. Instala el cuaderno**
@@ -75,11 +78,11 @@ No necesitas reinstalar Docker ni importar cursos de nuevo. El volumen conserva 
   docker compose up -d
   ```
 
-Se copian cursos, notas, rúbricas, programaciones e historial, y se comprueba que la copia coincide con el original. La carpeta de la app no se modifica. Si ya había un cuaderno en Docker, se guarda aparte, no se borra. Después vuelve a conectar AULES en **Ajustes > AULES**.
+Se copian cursos, notas, rúbricas, programación de aula e historial, y se comprueba que la copia coincide con el original. La carpeta de la app no se modifica. Si ya había un cuaderno en Docker, se guarda aparte, no se borra. Después vuelve a conectar AULES en **Ajustes > AULES**.
 
 ## Primeros pasos
 
-1. En **Ajustes > AULES**, conecta tu cuenta e importa tus cursos con su programación.
+1. En **Ajustes > AULES**, conecta tu cuenta e importa tus cursos.
 2. **La IA es opcional.** El cuaderno funciona entero sin ella. Si quieres usarla (preparar rúbricas, sugerir CE y la programación de aula), ve a **Ajustes > Inteligencia artificial**, pulsa **Descargar Codex** o **Descargar Claude** (unos 160 o 175 MB, una sola vez) y conecta **tu propia cuenta**. Se aplica la cuota de tu cuenta.
    - Codex necesita activar "Inicio de sesión con código de dispositivo" en [Seguridad de ChatGPT](https://chatgpt.com/#settings/Security).
 
@@ -92,7 +95,7 @@ Cuaderno AULES es una aplicación independiente, no oficial de la Generalitat Va
 - **AULES.** La app conecta con AULES desde tu instalación mediante tu cuenta y las sesiones o tokens que correspondan, según los permisos que ya tengas. Puede leer cursos, alumnado, calificaciones y retroalimentación. También puede configurar rúbricas y preparar o publicar un parcial por RA si lo solicitas. Revisa el curso, el contenido y la visibilidad antes de confirmar cualquier escritura. Hay funciones que requieren una sesión web temporal además de la API.
 - **Datos del cuaderno.** La base de datos, los documentos y las copias se conservan en tu instalación. En Mac, se guardan en la carpeta de la aplicación; en Docker, principalmente en el volumen persistente. El contenedor oficial publica el puerto solo en el propio equipo. No expongas el puerto ni compartas el volumen, el perfil, las copias o las exportaciones.
 - **Acceso a AULES.** En el paquete de escritorio, si eliges recordar el acceso, se guardan datos de sesión en el Llavero de macOS; en el contenedor estándar, la sesión de AULES se mantiene en memoria. Cerrar la sesión local no revoca los tokens en AULES. Las copias de versiones anteriores pueden conservar datos de sesión antiguos; trata esas copias como sensibles.
-- **IA opcional.** Con una función de IA activada por ti, el contenido necesario se envía al proveedor que eliges (OpenAI o Anthropic) con tu propia cuenta. Según la función puede incluir el enunciado, tus indicaciones, criterios y contenido o imágenes extraídos de adjuntos del enunciado y archivos de referencia que hayas añadido. Si eliges ayuda de IA al importar o preparar una programación, puede enviarse texto extraído del documento. La importación sin IA no lo envía a ese proveedor. Si esos textos o archivos contienen nombres, notas u otros datos personales, no presupongas que se eliminan. No los incluyas y no uses la IA con datos reales sin autorización específica. Las funciones de IA no necesitan tus credenciales de AULES.
+- **IA opcional.** Con una función de IA activada por ti, el contenido necesario se envía al proveedor que eliges (OpenAI o Anthropic) con tu propia cuenta. Según la función puede incluir el enunciado, tus indicaciones, criterios y contenido o imágenes extraídos de adjuntos del enunciado y archivos de referencia que hayas añadido. Si eliges ayuda de IA para la programación de aula, puede enviarse el texto necesario para prepararla. Si esos textos o archivos contienen nombres, notas u otros datos personales, no presupongas que se eliminan. No los incluyas y no uses la IA con datos reales sin autorización específica. Las funciones de IA no necesitan tus credenciales de AULES.
 - **Soporte, exportaciones y copias.** No publiques ni envíes por GitHub contraseñas, tokens, notas, nombres, entregas, pantallazos, archivos de base de datos ni registros que permitan identificar al alumnado. Para comunicar un fallo, reproduce con datos ficticios o redacta antes la información sensible.
 
 Referencia: [Guía de la AEPD para el ámbito educativo](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf).
